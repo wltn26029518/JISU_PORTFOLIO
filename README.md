@@ -11,6 +11,8 @@
 
 ## 실행
 
+Windows에서는 `start.cmd`를 두 번 누르면 홈과 완성된 사이트가 켜지고 브라우저가 열립니다. 하나만 켜려면:
+
 ```bash
 cd sites/britz
 npm ci
@@ -20,3 +22,11 @@ npm run dev
 ## 브랜치
 
 `site/*` → `test` → `main` 순서로 PR을 보냅니다. PR마다 CI가 서식, lint, 타입, 테스트, 빌드, 브라우저 테스트를 확인합니다.
+
+## 보안 점검
+
+커밋 전과 배포 전에 [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill)로 점검합니다. 저장소를 받은 뒤 한 번 실행하세요.
+
+```bash
+bash .github/scripts/security-setup.sh
+```
