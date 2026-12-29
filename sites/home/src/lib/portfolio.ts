@@ -20,7 +20,12 @@ export const PORTFOLIO: PortfolioItem[] = [
     href: "/puregarden",
     image: { src: "/puregarden.webp", width: 800, height: 791 },
   },
-  { title: "그릭톡", description: "준비 중" },
+  {
+    title: "그릭톡",
+    description: "고단백 무지방 그릭요거트 홈페이지",
+    href: "/greektok",
+    image: { src: "/greektok.webp", width: 800, height: 663 },
+  },
   // Not decided yet: replace each one when its work is known.
   { title: "포트폴리오 4", description: "준비 중" },
   { title: "포트폴리오 5", description: "준비 중" },
