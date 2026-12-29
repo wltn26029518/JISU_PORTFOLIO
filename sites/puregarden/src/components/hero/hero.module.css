@@ -1,6 +1,6 @@
 .hero {
   position: relative;
-  height: calc(1080 * var(--u));
+  height: var(--screen);
   overflow: hidden;
   color: #f7f5ee;
 }
@@ -100,7 +100,7 @@
 
 .dots {
   position: absolute;
-  top: calc(1033 * var(--u));
+  bottom: calc(16 * var(--u));
   left: 50%;
   z-index: 2;
   display: flex;
@@ -196,6 +196,7 @@
 
   .dots {
     top: min(100cqw, 640px);
+    bottom: auto;
     translate: -50% -48px;
   }
 
