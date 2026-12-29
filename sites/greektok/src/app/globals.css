@@ -1,26 +1,86 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: "Pretendard Variable", sans-serif;
+  --font-display: var(--font-albert), sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: light;
+  --red: #e81933;
+  --berry: #dc335c;
+  --pink: #ffdfea;
+  --cocoa: #441b15;
+  --ink: #2f2523;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: var(--cocoa);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+}
+
+/*
+ * The draft is 1440px wide. Inside .page, 1 unit (--u) is 1px of the draft.
+ * It follows the screen, so the page always fills the window. Below 1024px
+ * each section switches to its one-column layout.
+ *
+ * --screen is the height of a full-screen section: at least as in the draft,
+ * and up to a quarter taller to fill a tall window.
+ */
+.page {
+  --u: calc(100cqw / 1440);
+  --side: calc(80 * var(--u));
+  --screen: clamp(810 * var(--u), 100svh, 1012 * var(--u));
+  container-type: inline-size;
+}
+
+@media (width < 1024px) {
+  .page {
+    --u: 1px;
+    --side: clamp(20px, 5cqw, 48px);
+  }
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+button {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 20;
+  padding: 12px 20px;
+  background: #fff;
+  color: var(--ink);
+}
+
+.skip-link:not(:focus) {
+  translate: 0 -200%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0s !important;
+  }
 }

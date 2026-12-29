@@ -1,0 +1,42 @@
+.footer {
+  padding: calc(48 * var(--u)) var(--side) calc(56 * var(--u));
+  overflow: hidden;
+  background: var(--red);
+  color: #fff;
+}
+
+.footer :focus-visible {
+  outline-color: #fff;
+}
+
+.logo {
+  color: var(--pink);
+  font-family: var(--font-display);
+  /* As wide as the content above it. */
+  font-size: calc((100cqw - 2 * var(--side)) * 0.177);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: calc(52 * var(--u));
+}
+
+.text {
+  font-size: max(16px, calc(18 * var(--u)));
+  font-weight: 500;
+}
+
+@media (width < 1024px) {
+  .row {
+    margin-top: 32px;
+  }
+}

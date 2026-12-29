@@ -1,0 +1,102 @@
+.section {
+  padding: calc(68 * var(--u)) var(--side);
+  background: var(--pink);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: calc(28 * var(--u));
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: calc(15 * var(--u));
+}
+
+.badge {
+  position: relative;
+  display: flex;
+  width: calc(180 * var(--u));
+  height: calc(184 * var(--u));
+  flex-shrink: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+}
+
+.badge svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.amount,
+.name {
+  position: relative;
+}
+
+.amount {
+  font-size: calc(58 * var(--u));
+  line-height: 1;
+}
+
+.amount span {
+  font-size: 0.5em;
+}
+
+.name {
+  margin-top: calc(6 * var(--u));
+  font-size: calc(25 * var(--u));
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.text {
+  font-size: max(14px, calc(17 * var(--u)));
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: -0.02em;
+}
+
+@media (width < 1024px) {
+  .section {
+    padding-block: 48px;
+  }
+
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .item {
+    gap: 20px;
+  }
+
+  .badge {
+    width: 128px;
+    height: 131px;
+  }
+
+  .amount {
+    font-size: 42px;
+  }
+
+  .name {
+    font-size: 19px;
+  }
+
+  .text {
+    font-size: 16px;
+  }
+}
+
+@media (640px <= width < 1024px) {
+  .list {
+    grid-template-columns: auto;
+  }
+}
