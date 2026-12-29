@@ -1,6 +1,7 @@
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
+import { asset, BASE_PATH } from "@/lib/base-path";
 import {
   dragDirection,
   parseSlide,
@@ -44,12 +45,15 @@ it("has every picture, and menus that lead to existing sections", () => {
   const files = [
     ...Object.values(SLIDE_INFO).flatMap((s) => [s.src, s.still ?? s.src]),
     ...SECTIONS.flatMap(({ id }) => [
-      `/drafts/bt3800/${id}.webp`,
-      `/drafts/bt3800/${id}-still.webp`,
+      asset(`/drafts/bt3800/${id}.webp`),
+      asset(`/drafts/bt3800/${id}-still.webp`),
     ]),
   ];
   for (const file of files) {
-    expect(existsSync(path.join("public", file)), file).toBe(true);
+    expect(
+      existsSync(path.join("public", file.replace(BASE_PATH, ""))),
+      file,
+    ).toBe(true);
   }
   for (const { section } of STORY_MENU) {
     if (section) expect(SECTIONS.map((s) => s.id)).toContain(section);

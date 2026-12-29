@@ -5,7 +5,7 @@ import { COLORS, type Color } from "./data";
 import styles from "./bt3800.module.css";
 
 type ThemedImageProps = {
-  /** Path without the color suffix, e.g. "/drafts/bt3800/logo". */
+  /** Path without the color suffix, e.g. asset("/drafts/bt3800/logo"). */
   name: string;
   ext?: "svg" | "png";
   color: Color;

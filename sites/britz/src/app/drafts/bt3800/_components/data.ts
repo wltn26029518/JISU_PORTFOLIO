@@ -1,3 +1,5 @@
+import { asset } from "@/lib/base-path";
+
 export const COLORS = ["black", "white"] as const;
 export const ANGLES = [1, 2, 3] as const;
 
@@ -28,19 +30,19 @@ type Shot = { src: string; x: number; y: number; size: number };
 export const SHOTS: Record<Color, Record<Angle, Shot>> = {
   black: {
     1: {
-      src: "/drafts/bt3800/headphone-black-1.png",
+      src: asset("/drafts/bt3800/headphone-black-1.png"),
       x: 151,
       y: 190,
       size: 612,
     },
     2: {
-      src: "/drafts/bt3800/headphone-black-2.png",
+      src: asset("/drafts/bt3800/headphone-black-2.png"),
       x: 180,
       y: 190,
       size: 612,
     },
     3: {
-      src: "/drafts/bt3800/headphone-black-3.png",
+      src: asset("/drafts/bt3800/headphone-black-3.png"),
       x: 180,
       y: 190,
       size: 612,
@@ -48,19 +50,19 @@ export const SHOTS: Record<Color, Record<Angle, Shot>> = {
   },
   white: {
     1: {
-      src: "/drafts/bt3800/headphone-white-1.png",
+      src: asset("/drafts/bt3800/headphone-white-1.png"),
       x: 185,
       y: 190,
       size: 572,
     },
     2: {
-      src: "/drafts/bt3800/headphone-white-2.png",
+      src: asset("/drafts/bt3800/headphone-white-2.png"),
       x: 175,
       y: 159,
       size: 612,
     },
     3: {
-      src: "/drafts/bt3800/headphone-white-3.png",
+      src: asset("/drafts/bt3800/headphone-white-3.png"),
       x: 228,
       y: 254,
       size: 516,

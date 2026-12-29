@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { asset } from "@/lib/base-path";
 import styles from "./bt3800.module.css";
 import { stateQuery, type Color } from "./data";
 import {
@@ -42,7 +43,7 @@ export function SiteHeader({
         }}
       >
         <ThemedImage
-          name="/drafts/bt3800/logo"
+          name={asset("/drafts/bt3800/logo")}
           ext="png"
           color={color}
           width={90}
@@ -81,35 +82,35 @@ export function SiteHeader({
       >
         <span className={styles.cartIcon}>
           <ThemedImage
-            name="/drafts/bt3800/cart-disc"
+            name={asset("/drafts/bt3800/cart-disc")}
             color={color}
             width={37}
             height={37}
             className={styles.cartDisc}
           />
           <ThemedImage
-            name="/drafts/bt3800/cart-basket"
+            name={asset("/drafts/bt3800/cart-basket")}
             color={color}
             width={14}
             height={8}
             className={styles.cartBasket}
           />
           <ThemedImage
-            name="/drafts/bt3800/cart-outline"
+            name={asset("/drafts/bt3800/cart-outline")}
             color={color}
             width={18}
             height={12}
             className={styles.cartOutline}
           />
           <ThemedImage
-            name="/drafts/bt3800/cart-wheel"
+            name={asset("/drafts/bt3800/cart-wheel")}
             color={color}
             width={4}
             height={4}
             className={styles.cartWheelLeft}
           />
           <ThemedImage
-            name="/drafts/bt3800/cart-wheel"
+            name={asset("/drafts/bt3800/cart-wheel")}
             color={color}
             width={4}
             height={4}

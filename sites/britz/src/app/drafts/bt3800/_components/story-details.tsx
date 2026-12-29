@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { asset } from "@/lib/base-path";
 import { cn } from "@/lib/utils";
 import {
   LAST_SLIDE,
@@ -56,8 +57,8 @@ export function StoryDetails({ onSection }: StoryDetailsProps) {
           <span className={styles.bar} aria-hidden />
           <figure className={styles.figure}>
             <StoryPicture
-              src={`/drafts/bt3800/${section.id}.webp`}
-              still={`/drafts/bt3800/${section.id}-still.webp`}
+              src={asset(`/drafts/bt3800/${section.id}.webp`)}
+              still={asset(`/drafts/bt3800/${section.id}-still.webp`)}
               alt=""
               width={515}
               height={538}

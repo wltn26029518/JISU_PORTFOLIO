@@ -1,4 +1,5 @@
 import { useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { asset } from "@/lib/base-path";
 import { cn } from "@/lib/utils";
 import { ANGLE_LABELS, ANGLES, type Angle, type Color } from "./data";
 import styles from "./bt3800.module.css";
@@ -87,14 +88,14 @@ export function AngleSlider({ color, angle, onChange }: AngleSliderProps) {
         onLostPointerCapture={endDrag}
       />
       <ThemedImage
-        name="/drafts/bt3800/track"
+        name={asset("/drafts/bt3800/track")}
         color={color}
         width={525}
         height={3}
         className={styles.track}
       />
       <ThemedImage
-        name="/drafts/bt3800/handle"
+        name={asset("/drafts/bt3800/handle")}
         color={color}
         width={64}
         height={64}
