@@ -6,8 +6,8 @@
 |---|---|---|---|
 | 포트폴리오 목록 | `sites/home` | `site/home` | 도메인 게시 예정 |
 | BRITZ BT3800 | `sites/britz` | `site/britz` | 도메인 게시 예정 |
-| 준비 중 | `sites/site-2` | `site/site-2` | 도메인 게시 예정 |
-| 준비 중 | `sites/site-3` | `site/site-3` | 도메인 게시 예정 |
+| 퓨어가든 퓨어글로우 틴트 (준비 중) | `sites/puregarden` | `site/puregarden` | 도메인 게시 예정 |
+| 그릭톡 (준비 중) | `sites/greektok` | `site/greektok` | 도메인 게시 예정 |
 
 ## 실행
 

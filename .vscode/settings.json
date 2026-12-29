@@ -2,8 +2,8 @@
   "eslint.workingDirectories": [
     "sites/home",
     "sites/britz",
-    "sites/site-2",
-    "sites/site-3"
+    "sites/puregarden",
+    "sites/greektok"
   ],
   "typescript.tsdk": "sites/britz/node_modules/typescript/lib",
   "[typescript][typescriptreact]": {

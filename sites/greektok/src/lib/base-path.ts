@@ -1,5 +1,5 @@
 /** Where this site lives on the shared domain. */
-export const BASE_PATH = "/site-2";
+export const BASE_PATH = "/greektok";
 
 /**
  * URL of a file in public/. Next.js adds the base path to links by itself,

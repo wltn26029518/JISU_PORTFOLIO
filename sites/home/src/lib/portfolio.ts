@@ -14,6 +14,14 @@ export const PORTFOLIO: PortfolioItem[] = [
     href: "/britz/drafts/bt3800-v2",
     image: { src: "/britz.webp", width: 543, height: 662 },
   },
-  { title: "포트폴리오 2", description: "준비 중" },
-  { title: "포트폴리오 3", description: "준비 중" },
+  { title: "퓨어가든 퓨어글로우 틴트", description: "준비 중" },
+  { title: "그릭톡", description: "준비 중" },
+  // Not decided yet: replace each one when its work is known.
+  { title: "포트폴리오 4", description: "준비 중" },
+  { title: "포트폴리오 5", description: "준비 중" },
+  { title: "포트폴리오 6", description: "준비 중" },
+  { title: "포트폴리오 7", description: "준비 중" },
+  { title: "포트폴리오 8", description: "준비 중" },
+  { title: "포트폴리오 9", description: "준비 중" },
+  { title: "포트폴리오 10", description: "준비 중" },
 ];

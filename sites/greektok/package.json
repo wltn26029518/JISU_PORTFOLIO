@@ -1,13 +1,13 @@
 {
-  "name": "site-2",
+  "name": "greektok",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3001",
+    "dev": "next dev --port 3002",
     "build": "next build",
-    "start": "next start --port 3001",
+    "start": "next start --port 3002",
     "lint": "eslint",
-    "dev:debug": "next dev --port 3001 --inspect",
+    "dev:debug": "next dev --port 3002 --inspect",
     "lint:fix": "eslint --fix",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",

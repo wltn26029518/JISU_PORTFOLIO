@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { PORTFOLIO } from "../src/lib/portfolio";
 
 test("home lists the portfolio without browser errors", async ({ page }) => {
   const errors: string[] = [];
@@ -8,7 +9,9 @@ test("home lists the portfolio without browser errors", async ({ page }) => {
   });
 
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 2 })).toHaveCount(3);
+  await expect(page.getByRole("heading", { level: 2 })).toHaveCount(
+    PORTFOLIO.length,
+  );
   await expect(page.getByRole("link", { name: /BRITZ/ })).toHaveAttribute(
     "href",
     /^\/britz/,
