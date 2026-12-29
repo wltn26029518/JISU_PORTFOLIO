@@ -16,5 +16,9 @@ test("home lists the portfolio without browser errors", async ({ page }) => {
     "href",
     /^\/britz/,
   );
+  await expect(page.getByRole("link", { name: /퓨어가든/ })).toHaveAttribute(
+    "href",
+    "/puregarden",
+  );
   expect(errors).toEqual([]);
 });
