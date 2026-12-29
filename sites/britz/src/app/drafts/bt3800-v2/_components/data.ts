@@ -1,6 +1,8 @@
+import { asset } from "@/lib/base-path";
+
 import type { CSSProperties } from "react";
 
-export const ASSETS = "/drafts/bt3800-v2";
+export const ASSETS = asset("/drafts/bt3800-v2");
 
 export const COLORS = ["black", "white"] as const;
 export type Color = (typeof COLORS)[number];

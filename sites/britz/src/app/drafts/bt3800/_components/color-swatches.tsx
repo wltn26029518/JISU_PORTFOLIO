@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { asset } from "@/lib/base-path";
 import { cn } from "@/lib/utils";
 import { COLOR_LABELS, type Color } from "./data";
 import styles from "./bt3800.module.css";
@@ -24,7 +25,7 @@ export function ColorSwatches({ color, onSelect }: ColorSwatchesProps) {
         />
         <span className={cn(styles.thumb, styles.thumbBlack)}>
           <Image
-            src="/drafts/bt3800/headphone-black-1.png"
+            src={asset("/drafts/bt3800/headphone-black-1.png")}
             alt=""
             fill
             sizes="160px"
@@ -47,7 +48,7 @@ export function ColorSwatches({ color, onSelect }: ColorSwatchesProps) {
         />
         <span className={cn(styles.thumb, styles.thumbWhite)}>
           <Image
-            src="/drafts/bt3800/thumb-white.png"
+            src={asset("/drafts/bt3800/thumb-white.png")}
             alt=""
             fill
             sizes="266px"

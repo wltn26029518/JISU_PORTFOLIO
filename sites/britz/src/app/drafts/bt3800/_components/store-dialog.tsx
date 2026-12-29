@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { useEffect, useId, useRef } from "react";
+import { asset } from "@/lib/base-path";
 import styles from "./bt3800.module.css";
 
 type StoreDialogProps = {
@@ -76,7 +77,7 @@ function StoreDialog({
             onClick={onClose}
           >
             <Image
-              src="/drafts/bt3800/close.svg"
+              src={asset("/drafts/bt3800/close.svg")}
               alt=""
               width={15}
               height={15}

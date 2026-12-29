@@ -41,7 +41,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        site: [britz, site-2, site-3]
+        site: [home, britz, site-2, site-3]
     defaults:
       run:
         working-directory: sites/${{ matrix.site }}

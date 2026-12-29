@@ -1,5 +1,6 @@
 {
   "eslint.workingDirectories": [
+    "sites/home",
     "sites/britz",
     "sites/site-2",
     "sites/site-3"

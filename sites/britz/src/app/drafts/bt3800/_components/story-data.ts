@@ -1,3 +1,5 @@
+import { asset } from "@/lib/base-path";
+
 export const HOME_PATH = "/drafts/bt3800";
 export const STORY_PATH = `${HOME_PATH}/story`;
 
@@ -20,7 +22,7 @@ type SlideInfo = {
   mark: number;
 };
 
-const IMAGES = "/drafts/bt3800";
+const IMAGES = asset("/drafts/bt3800");
 
 export const SLIDE_INFO: Record<Slide, SlideInfo> = {
   1: {
