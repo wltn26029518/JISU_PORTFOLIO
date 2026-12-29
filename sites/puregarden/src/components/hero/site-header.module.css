@@ -1,0 +1,108 @@
+.header {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: calc(1920 * var(--u));
+  height: calc(97 * var(--u));
+  margin: 0 auto;
+  padding: 0 calc(32 * var(--u));
+  color: #fff;
+  font-family: var(--font-serif);
+}
+
+.menu {
+  display: flex;
+  align-items: center;
+  gap: calc(20 * var(--u));
+  height: 100%;
+  margin-left: calc(60 * var(--u));
+  /* Keeps the logo where the original has it, a little right of center. */
+  margin-right: calc(153 * var(--u));
+  font-size: max(calc(16 * var(--u)), 13px);
+}
+
+.menuIcon {
+  width: calc(18 * var(--u));
+  min-width: 14px;
+  height: auto;
+}
+
+.logo {
+  font-size: calc(48 * var(--u));
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  gap: calc(23.273 * var(--u));
+  padding-right: calc(32 * var(--u));
+}
+
+.actions button {
+  display: grid;
+  place-items: center;
+  width: calc(34.113 * var(--u));
+  height: calc(35.777 * var(--u));
+}
+
+.icon {
+  width: 100%;
+  height: 100%;
+}
+
+.userIcon {
+  width: 67.7%;
+  height: auto;
+}
+
+@media (width < 1024px) {
+  .header {
+    width: auto;
+    height: 64px;
+    padding: 0 8px;
+  }
+
+  .menu {
+    gap: 8px;
+    height: 44px;
+    margin: 0;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+
+  .menuIcon {
+    width: 18px;
+  }
+
+  .logo {
+    font-size: 22px;
+  }
+
+  .actions {
+    gap: 0;
+    padding: 0;
+  }
+
+  .actions button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .icon {
+    width: 32px;
+    height: 34px;
+  }
+
+  .userIcon {
+    width: 22px;
+  }
+}
+
+@media (width < 380px) {
+  .menuText {
+    display: none;
+  }
+}

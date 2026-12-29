@@ -1,0 +1,15 @@
+.toggle {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  z-index: 3;
+  padding: 10px 16px;
+  background: #fff;
+  color: #1e1e1e;
+  font-size: 14px;
+}
+
+.toggle:not(:focus-visible) {
+  opacity: 0;
+  pointer-events: none;
+}

@@ -1,0 +1,147 @@
+.footer {
+  background: #959f76;
+  color: rgb(255 255 255 / 0.6);
+  font-family: var(--font-serif);
+  letter-spacing: -0.5px;
+}
+
+.top {
+  display: flex;
+  gap: calc(151 * var(--u));
+  width: calc(1920 * var(--u));
+  min-height: calc(397 * var(--u));
+  margin: 0 auto;
+  padding: calc(60 * var(--u)) 0 calc(60 * var(--u)) calc(125 * var(--u));
+  font-size: max(calc(20 * var(--u)), 14px);
+  line-height: max(calc(41 * var(--u)), 24px);
+}
+
+.about {
+  width: calc(450 * var(--u));
+}
+
+.brand {
+  width: calc(196 * var(--u));
+}
+
+.pureGlow {
+  width: calc(352 * var(--u));
+}
+
+.logo {
+  color: #fff;
+  font-size: calc(36 * var(--u));
+  line-height: calc(41 * var(--u));
+}
+
+.description {
+  margin-top: calc(16 * var(--u));
+  font-size: max(calc(16 * var(--u)), 13px);
+  line-height: max(calc(36 * var(--u)), 22px);
+}
+
+.columnTitle {
+  color: #fff;
+}
+
+.top li {
+  margin-top: calc(16 * var(--u));
+}
+
+.top li a,
+.top li button {
+  transition: color 0.3s ease-out;
+}
+
+.top li a:hover,
+.top li button:hover {
+  color: #fff;
+}
+
+.legal {
+  border-top: 1px solid rgb(255 255 255 / 0.6);
+}
+
+.legalText {
+  display: grid;
+  gap: calc(28 * var(--u));
+  width: calc(1920 * var(--u));
+  margin: 0 auto;
+  padding: calc(60 * var(--u)) calc(116 * var(--u));
+  font-size: max(calc(15 * var(--u)), 12px);
+  line-height: max(calc(10 * var(--u)), 10px);
+}
+
+.copyright {
+  font-size: max(calc(14 * var(--u)), 12px);
+}
+
+.footer :focus-visible {
+  outline-color: #fff;
+}
+
+@media (width < 1024px) {
+  .footer {
+    color: rgb(255 255 255 / 0.85);
+  }
+
+  .top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 16px;
+    width: auto;
+    padding: 48px 20px 32px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .about,
+  .pureGlow {
+    grid-column: 1 / -1;
+    width: auto;
+  }
+
+  .brand {
+    width: auto;
+  }
+
+  .logo {
+    font-size: 30px;
+    line-height: 1.2;
+  }
+
+  .description {
+    margin-top: 12px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .columnTitle {
+    margin-bottom: 4px;
+  }
+
+  .top li {
+    margin-top: 0;
+  }
+
+  .top li a,
+  .top li button {
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .legalText {
+    gap: 12px;
+    width: auto;
+    padding: 28px 20px 48px;
+    font-size: 14px;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  .copyright {
+    font-size: 14px;
+  }
+}

@@ -1,0 +1,28 @@
+.notice {
+  position: fixed;
+  inset: auto 0 32px;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.notice:not([data-scope="page"]) {
+  position: absolute;
+}
+
+.text {
+  padding: 12px 24px;
+  border-radius: 42px;
+  background: #252525;
+  color: #fff;
+  font-family: var(--font-ui);
+  font-size: 15px;
+  animation: appear 0.3s ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

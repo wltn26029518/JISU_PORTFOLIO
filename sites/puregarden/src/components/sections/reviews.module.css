@@ -1,0 +1,236 @@
+.section {
+  border-top: 1px solid #b4b4b4;
+}
+
+.intro {
+  height: calc(190 * var(--u));
+}
+
+.lead {
+  font-size: calc(32 * var(--u));
+  line-height: calc(29 * var(--u));
+  letter-spacing: -0.5px;
+  text-align: center;
+}
+
+.slider {
+  position: relative;
+  display: flex;
+  gap: calc(16 * var(--u));
+  justify-content: flex-end;
+  width: calc(1920 * var(--u));
+  min-height: calc(797.234 * var(--u));
+  margin: 0 auto;
+  padding: calc(53.5 * var(--u)) calc(16 * var(--u)) calc(24 * var(--u));
+}
+
+.slides {
+  display: grid;
+}
+
+.slide {
+  display: flex;
+  grid-area: 1 / 1;
+  gap: calc(16 * var(--u));
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s linear,
+    visibility 0.3s;
+}
+
+.slide[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.arrow {
+  position: relative;
+  flex: none;
+  width: calc(61 * var(--u));
+  height: calc(61 * var(--u));
+  margin-top: calc(228.6 * var(--u));
+  border-radius: 50%;
+}
+
+.arrow img {
+  position: absolute;
+  max-width: none;
+  transition: opacity 0.3s linear;
+}
+
+.arrowOff {
+  inset: calc(-0.5 * var(--u));
+  width: calc(62 * var(--u));
+  height: auto;
+}
+
+/* The hover image includes its shadow, so it is larger than the button. */
+.arrowOn {
+  top: calc(-5.6 * var(--u));
+  left: calc(-7.6 * var(--u));
+  width: calc(77 * var(--u));
+  height: auto;
+  opacity: 0;
+}
+
+.arrow:focus-visible .arrowOn {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .arrow:hover .arrowOn {
+    opacity: 1;
+  }
+
+  .arrow:hover .arrowOff {
+    opacity: 0;
+  }
+}
+
+.card {
+  width: calc(334.896 * var(--u));
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: calc(23.223 * var(--u));
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.stars {
+  width: calc(104.502 * var(--u));
+  min-width: 72px;
+  height: auto;
+  margin-top: calc(12.222 * var(--u));
+}
+
+.option,
+.author {
+  color: #aeaeae;
+  font-size: max(calc(9.167 * var(--u)), 9px);
+  line-height: max(calc(22.612 * var(--u)), 18px);
+  letter-spacing: -0.033em;
+}
+
+.option {
+  font-weight: 600;
+}
+
+.text {
+  margin: calc(4.889 * var(--u)) 0 calc(12.222 * var(--u));
+  font-size: max(calc(12.222 * var(--u)), 12px);
+  line-height: max(calc(22.612 * var(--u)), 18px);
+  letter-spacing: -0.025em;
+  word-break: keep-all;
+}
+
+.text span {
+  display: block;
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  padding-top: calc(4.889 * var(--u));
+  border-top: 1px solid #aeaeae;
+}
+
+.author span + span::before {
+  content: "";
+  display: inline-block;
+  height: 1em;
+  margin: 0 calc(4.889 * var(--u));
+  border-left: 1px solid;
+  vertical-align: -0.15em;
+}
+
+@media (width < 1024px) {
+  .intro {
+    height: auto;
+  }
+
+  .lead {
+    font-size: 20px;
+    line-height: 1.4;
+  }
+
+  .slider {
+    gap: 8px;
+    justify-content: center;
+    width: auto;
+    min-height: 0;
+    padding: 32px 12px 64px;
+  }
+
+  .slides {
+    flex: 1;
+    min-width: 0;
+    max-width: 420px;
+  }
+
+  .slide .card:not(:first-child) {
+    display: none;
+  }
+
+  .card {
+    width: 100%;
+  }
+
+  .photo {
+    border-radius: 24px;
+  }
+
+  .arrow {
+    width: 44px;
+    height: 44px;
+    margin-top: calc(min(100cqw - 128px, 420px) / 2 - 22px);
+  }
+
+  .arrowOff {
+    inset: 0;
+    width: 44px;
+  }
+
+  .arrowOn {
+    top: -4px;
+    left: -5.5px;
+    width: 55.5px;
+  }
+
+  .stars {
+    width: 110px;
+    margin-top: 16px;
+  }
+
+  .option,
+  .author {
+    color: #767676;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .text {
+    margin: 8px 0 14px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  .text span {
+    display: inline;
+  }
+
+  .author {
+    flex-wrap: wrap;
+    padding-top: 10px;
+  }
+
+  .author span + span::before {
+    margin: 0 8px;
+  }
+}
