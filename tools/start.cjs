@@ -11,6 +11,7 @@ const path = require("node:path");
 const SITES = [
   { name: "home", url: "http://localhost:3003/", text: "포트폴리오" },
   { name: "britz", url: "http://localhost:3000/britz", text: "/britz/_next/" },
+  { name: "puregarden", url: "http://localhost:3001/puregarden", text: "/puregarden/_next/" },
 ];
 
 /** "on": this site answers. "other": something else uses the port. "off": nothing does. */
