@@ -1,0 +1,20 @@
+.title {
+  padding: calc(60 * var(--u)) 0 calc(30 * var(--u));
+  font-family: var(--font-serif);
+  font-size: calc(40 * var(--u));
+  line-height: calc(32.084 * var(--u));
+  letter-spacing: -0.0125em;
+  text-align: center;
+}
+
+.green {
+  color: #8ab94b;
+}
+
+@media (width < 1024px) {
+  .title {
+    padding: 56px 20px 20px;
+    font-size: 34px;
+    line-height: 1.1;
+  }
+}
