@@ -4,8 +4,8 @@
  */
 export const ZONES = [
   { path: "/britz", env: "BRITZ_URL", dev: "http://localhost:3000" },
-  { path: "/site-2", env: "SITE_2_URL", dev: "http://localhost:3001" },
-  { path: "/site-3", env: "SITE_3_URL", dev: "http://localhost:3002" },
+  { path: "/puregarden", env: "PUREGARDEN_URL", dev: "http://localhost:3001" },
+  { path: "/greektok", env: "GREEKTOK_URL", dev: "http://localhost:3002" },
 ] as const;
 
 export function zoneRewrites(env: Record<string, string | undefined>) {

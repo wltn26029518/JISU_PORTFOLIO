@@ -7,7 +7,7 @@ test("home page loads without browser errors", async ({ page }) => {
     if (message.type() === "error") errors.push(message.text());
   });
 
-  await page.goto("/site-2");
+  await page.goto("/greektok");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   // Proves the client bundle hydrated and the dev tools are wired up.
   await expect(

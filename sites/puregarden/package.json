@@ -1,13 +1,13 @@
 {
-  "name": "site-3",
+  "name": "puregarden",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3002",
+    "dev": "next dev --port 3001",
     "build": "next build",
-    "start": "next start --port 3002",
+    "start": "next start --port 3001",
     "lint": "eslint",
-    "dev:debug": "next dev --port 3002 --inspect",
+    "dev:debug": "next dev --port 3001 --inspect",
     "lint:fix": "eslint --fix",
     "typecheck": "next typegen && tsc --noEmit",
     "format": "prettier --write .",

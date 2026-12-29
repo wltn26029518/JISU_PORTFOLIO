@@ -1,20 +1,22 @@
 # JISU 포트폴리오
 
-한 도메인에서 보이는 포트폴리오 사이트 3개와 목록 화면(home). 각각 독립된 Next.js 프로젝트이고, 사이트끼리 코드를 가져다 쓰지 않는다.
+한 도메인에서 보이는 포트폴리오 사이트들(지금 3개)과 목록 화면(home). 목록에는 10개 자리가 있고, 4~10번은 정해지면 사이트를 추가한다. 각각 독립된 Next.js 프로젝트이고, 사이트끼리 코드를 가져다 쓰지 않는다.
 
 | 폴더 | 브랜치 | 도메인 안의 주소 | 개발 주소 |
 |---|---|---|---|
 | `sites/home` | `site/home` | `/` | localhost:3003 |
 | `sites/britz` | `site/britz` | `/britz` | localhost:3000/britz |
-| `sites/site-2` | `site/site-2` | `/site-2` | localhost:3001/site-2 |
-| `sites/site-3` | `site/site-3` | `/site-3` | localhost:3002/site-3 |
+| `sites/puregarden` | `site/puregarden` | `/puregarden` | localhost:3001/puregarden |
+| `sites/greektok` | `site/greektok` | `/greektok` | localhost:3002/greektok |
+
+`start.cmd`(바탕화면 "포트폴리오 열기")가 home과 완성된 사이트를 함께 켠다. 홈 목록에 링크를 추가하면 `tools/start.cjs`의 `SITES`에도 넣는다.
 
 ## 주소
 
 - home이 `/britz` 같은 요청을 각 사이트로 넘긴다(`sites/home/src/lib/zones.ts`). home에서 눌러 들어가려면 그 사이트의 개발 서버도 켜야 한다.
 - 각 사이트의 앞 주소는 `src/lib/base-path.ts`에만 적는다. `public/`의 이미지는 `asset("/파일")`로 쓴다. `Link`와 `router`에는 앞 주소를 붙이지 않는다.
 - 목록은 `sites/home/src/lib/portfolio.ts`에서 고친다. `href`가 없으면 준비 중으로 보인다.
-- 배포 서비스는 미정이다. 배포할 때 home에 `BRITZ_URL`, `SITE_2_URL`, `SITE_3_URL`을 넣는다. 없으면 localhost로 넘긴다.
+- 배포 서비스는 미정이다. 배포할 때 home에 `BRITZ_URL`, `PUREGARDEN_URL`, `GREEKTOK_URL`을 넣는다. 없으면 localhost로 넘긴다.
 
 ## 브랜치
 
@@ -31,7 +33,22 @@
 2. 구현: 원본 디자인을 유지한다. 재디자인은 요청받았을 때만 한다.
 3. 자동 검사: 사이트 폴더에서 `format:check`, `lint`, `typecheck`, `test:run`, `build`, `test:e2e`.
 4. 화면 비교: 브라우저 화면을 원본과 비교한다.
-5. 보고: 결과와 남은 차이를 알리고, 요청받으면 커밋하고 PR을 보낸다.
+5. 보안 점검: 커밋할 때 자동으로 돈다(아래). 막히면 고치고 다시 커밋한다.
+6. 보고: 결과와 남은 차이를 알리고, 요청받으면 커밋하고 PR을 보낸다.
+
+## 보안 점검
+
+저장소를 새로 받으면 `bash .github/scripts/security-setup.sh`를 한 번 실행한다. `.githooks/`나 점검 스크립트가 바뀌었을 때도 다시 실행한다(훅은 `.git/hooks`의 복사본으로 돈다).
+
+| 시점 | 하는 일 |
+|---|---|
+| 커밋 전 (`.githooks/pre-commit`) | 비밀 정보 검사 → Cloudflare `security-audit` 변경분 점검. high 이상이면 커밋을 막는다 |
+| PR, 배포 전 (CI `Security`) | 비밀 정보 검사, 의존성의 알려진 취약점 검사. high 이상이면 막는다 |
+
+- 변경분 점검은 이 컴퓨터의 Claude Code가 읽기 전용으로 한다. 몇 분 걸릴 수 있으니 Claude가 커밋할 때는 백그라운드로 실행한다. 문서와 테스트만 바뀐 커밋은 건너뛴다.
+- `--no-verify`는 사용자가 직접 요청할 때만 쓴다. 점검이 실행되지 못한 것은 통과가 아니다.
+- 잘못 짚은 결과라도 규칙을 끄지 말고 사용자에게 알린다.
+- 배포 job을 만들면 `ci-ok`를 `needs`에 넣는다.
 
 ## 공개 저장소
 

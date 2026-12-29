@@ -34,6 +34,28 @@ jobs:
           git -c core.quotepath=false diff --name-only "origin/$BASE...HEAD" > "$RUNNER_TEMP/files"
           bash .github/scripts/check-flow.sh "$BASE" "$HEAD" < "$RUNNER_TEMP/files"
 
+  # The review of the change itself runs before each commit (.githooks/pre-commit).
+  # This job repeats what needs no AI account, for commits that skipped the hook.
+  security:
+    name: Security
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node --test .github/scripts/*.test.cjs
+      - run: node .github/scripts/check-secrets.cjs --tracked
+      - run: bash .github/scripts/security-setup.sh
+      - name: Known vulnerabilities in dependencies
+        run: |
+          node .git/security-audit-skill/skills/security-audit/deps/scan-deps.cjs \
+            --repo . --out "$RUNNER_TEMP/deps" --advisories --yes
+          node .github/scripts/check-advisories.cjs "$RUNNER_TEMP/deps/deps.json"
+
   site:
     name: ${{ matrix.site }}
     runs-on: ubuntu-latest
@@ -41,7 +63,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        site: [home, britz, site-2, site-3]
+        site: [home, britz, puregarden, greektok]
     defaults:
       run:
         working-directory: sites/${{ matrix.site }}
@@ -68,16 +90,17 @@ jobs:
           if-no-files-found: ignore
 
   ci-ok:
-    # The one check that branch protection has to require.
+    # The one check that branch protection has to require. A deploy job must need it too.
     name: CI OK
     if: always()
-    needs: [flow, site]
+    needs: [flow, security, site]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - env:
           FLOW: ${{ needs.flow.result }}
+          SECURITY: ${{ needs.security.result }}
           SITE: ${{ needs.site.result }}
         run: |
-          echo "flow=$FLOW site=$SITE"
-          [[ $SITE == success && ( $FLOW == success || $FLOW == skipped ) ]]
+          echo "flow=$FLOW security=$SECURITY site=$SITE"
+          [[ $SITE == success && $SECURITY == success && ( $FLOW == success || $FLOW == skipped ) ]]

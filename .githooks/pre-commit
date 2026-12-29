@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Runs before every commit: this repository is public, so a check after the push is too late.
+#   1. secrets in the staged files
+#   2. Cloudflare security-audit, diff review of the staged change (one read-only Claude session)
+# security-setup.sh copies this file and its two scripts to .git/hooks. The report stays in .git too.
+set -uo pipefail
+# Windows: do not run a git.exe or node.exe that a branch puts in the repository root.
+export NoDefaultCurrentDirectoryInExePath=1
+here=$(cd "$(dirname "$0")" && pwd)
+cd "$(git rev-parse --show-toplevel)" || exit 1
+stop() { echo "커밋을 막았습니다: $1" >&2; exit 1; }
+
+node "$here/check-secrets.cjs" --staged || stop "비밀 정보나 올리면 안 되는 파일이 있습니다."
+
+env -u GIT_DIR -u GIT_WORK_TREE -u GIT_INDEX_FILE bash "$here/security-setup.sh" --tool-only >/dev/null ||
+  stop "Cloudflare 점검 도구를 받지 못했습니다."
+review=$(git rev-parse --absolute-git-dir)/security-audit-skill/skills/security-audit/diff-review
+out=$(git rev-parse --absolute-git-dir)/security-review
+rm -rf "$out" && mkdir -p "$out"
+
+# A commit object that holds exactly what is staged. No branch points to it.
+base=$(git rev-parse -q --verify HEAD) || stop "첫 커밋은 점검할 기준이 없습니다."
+staged=$(git commit-tree "$(git write-tree)" -p "$base" -m "security review") || stop "변경분을 읽지 못했습니다."
+
+node "$review/build-packet.cjs" --base "$base" --head "$staged" \
+  --out "$out/packet.md" --meta "$out/meta.json"
+case $? in
+  0) ;;
+  10) echo "보안 점검: 검토할 코드 변경이 없습니다."; exit 0 ;;
+  *) stop "점검 자료를 만들지 못했습니다." ;;
+esac
+
+command -v claude >/dev/null || stop "Claude Code가 없어 점검하지 못했습니다."
+echo "보안 점검 중입니다. 몇 분 걸릴 수 있습니다."
+# Read-only tools, no settings, plugins, hooks or MCP servers. A failed session leaves
+# an empty reply, which the gate reports as "not completed".
+claude --print --safe-mode --strict-mcp-config --no-session-persistence \
+  --tools "Read,Grep,Glob" \
+  --settings '{"permissions":{"deny":["Read(./.component-contracts)","Read(./**/.env*)"]}}' \
+  <"$out/packet.md" >"$out/output.txt" || : >"$out/output.txt"
+
+node "$review/gate.cjs" --input "$out/output.txt" --meta "$out/meta.json" --repo . \
+  --fail-on high --markdown "$out/report.md"
+status=$?
+[[ -s $out/report.md ]] && cat "$out/report.md"
+echo "보고서: $out/report.md"
+case $status in
+  0) echo "보안 점검 통과" ;;
+  1) stop "심각도가 높은 보안 문제가 있습니다." ;;
+  4) stop "변경이 너무 커서 전부 점검하지 못했습니다. 커밋을 나눠 주세요." ;;
+  *) stop "보안 점검이 끝나지 않았습니다. 다시 시도해 주세요." ;;
+esac

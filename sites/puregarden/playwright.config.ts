@@ -12,7 +12,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run dev",
-    url: "http://localhost:3001/site-2",
+    url: "http://localhost:3001/puregarden",
     reuseExistingServer: true,
   },
 });

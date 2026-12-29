@@ -12,7 +12,7 @@ export default defineConfig({
   ],
   webServer: {
     command: "npm run dev",
-    url: "http://localhost:3002/site-3",
+    url: "http://localhost:3002/greektok",
     reuseExistingServer: true,
   },
 });
