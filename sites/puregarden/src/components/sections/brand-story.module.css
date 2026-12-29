@@ -1,6 +1,6 @@
 .story {
   position: relative;
-  height: calc(1080 * var(--u));
+  height: var(--screen);
   overflow: hidden;
   color: #fff;
 }

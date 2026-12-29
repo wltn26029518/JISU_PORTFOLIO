@@ -19,11 +19,15 @@ body {
 
 /*
  * The original is 1920px wide. Inside .page, 1 unit (--u) is 1px of the
- * original and shrinks with the screen down to 1024px. Below that, each
- * section switches to its one-column layout.
+ * original and follows the screen, so the page always fills the window.
+ * Below 1024px, each section switches to its one-column layout.
+ *
+ * --screen is the height of a full-screen photo: at least as in the original,
+ * and up to a quarter taller to fill a tall window.
  */
 .page {
-  --u: calc(min(100cqw, 1920px) / 1920);
+  --u: calc(100cqw / 1920);
+  --screen: clamp(1080 * var(--u), 100svh, 1350 * var(--u));
   container-type: inline-size;
 }
 

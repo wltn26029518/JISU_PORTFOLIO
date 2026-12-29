@@ -59,7 +59,7 @@
 .more {
   margin-top: calc(18 * var(--u));
   font-family: var(--font-dm-sans), sans-serif;
-  font-size: 13px;
+  font-size: max(calc(13 * var(--u)), 13px);
   line-height: max(calc(39 * var(--u)), 24px);
   letter-spacing: -0.5px;
 }

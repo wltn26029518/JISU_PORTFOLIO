@@ -165,3 +165,19 @@ test.describe("with reduced motion", () => {
     await expect(cart).toBeHidden();
   });
 });
+
+test("the page fills the window, however wide or tall", async ({ page }) => {
+  for (const [width, height] of [
+    [1440, 900],
+    [2560, 1500],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/puregarden");
+    const hero = await page.locator("main > section").first().boundingBox();
+    expect(hero!.width).toBe(width);
+    expect(hero!.height).toBeGreaterThanOrEqual(height);
+    // The content grows with the window instead of stopping at one size.
+    const content = await page.locator("#products ul").boundingBox();
+    expect(content!.width / width).toBeGreaterThan(0.85);
+  }
+});
