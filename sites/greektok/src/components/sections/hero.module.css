@@ -1,0 +1,120 @@
+.hero {
+  position: relative;
+  height: var(--screen);
+  background: #e8e5e5;
+  color: var(--ink);
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+}
+
+.photo img {
+  object-fit: cover;
+}
+
+.header,
+.content {
+  position: absolute;
+  z-index: 1;
+  left: var(--side);
+}
+
+.header {
+  top: calc(28 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(76 * var(--u));
+}
+
+.logo,
+.title {
+  font-family: var(--font-display);
+  font-weight: 900;
+}
+
+.logo {
+  font-size: calc(28 * var(--u));
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.content {
+  top: calc(250 * var(--u));
+}
+
+.lead {
+  font-size: calc(26 * var(--u));
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.title {
+  margin-top: calc(20 * var(--u));
+  font-size: calc(90 * var(--u));
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.button {
+  display: inline-flex;
+  height: max(48px, calc(56 * var(--u)));
+  align-items: center;
+  margin-top: calc(24 * var(--u));
+  padding-inline: calc(32 * var(--u));
+  border-radius: 99px;
+  background: var(--red);
+  color: #fff;
+  font-size: max(16px, calc(18 * var(--u)));
+  font-weight: 700;
+  transition: background-color 0.15s;
+}
+
+.button:hover {
+  background: #c40f27;
+}
+
+@media (width < 1024px) {
+  .hero {
+    height: auto;
+    padding-top: 16px;
+  }
+
+  .header,
+  .content {
+    position: static;
+    margin-inline: var(--side);
+  }
+
+  .header {
+    flex-wrap: wrap;
+    gap: 0 32px;
+  }
+
+  .content {
+    margin-top: 40px;
+  }
+
+  .lead {
+    font-size: 18px;
+  }
+
+  .title {
+    margin-top: 12px;
+    font-size: clamp(44px, 15cqw, 104px);
+  }
+
+  .photo {
+    position: relative;
+    inset: auto;
+    height: clamp(380px, 100cqw, 620px);
+    margin-top: 32px;
+    /* Blends the top of the photo into the plain area above it. */
+    mask-image: linear-gradient(transparent, #000 64px);
+  }
+
+  .photo img {
+    object-position: 85% 50%;
+  }
+}
