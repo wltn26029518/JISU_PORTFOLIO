@@ -1,0 +1,149 @@
+/*
+ * --u is one px of the 1920x1080 Figma frame. The frame fits the window like
+ * the prototype player does, and the backgrounds fill what is left over.
+ */
+.page {
+  --u: max(0.5px, min(100vw / 1920, 100svh / 1080));
+  --gap: max(0px, (100svh - 1080 * var(--u)) / 2);
+  --bg: #0d0d0d;
+  --lime: #d1ff00;
+  --orbitron: var(--font-orbitron), "Pretendard Variable", sans-serif;
+  --pretendard: "Pretendard Variable", sans-serif;
+  background: var(--bg);
+  color: #fff;
+  font-family: var(--pretendard);
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+:global(html):has(.page) {
+  background: #0d0d0d;
+  color-scheme: dark;
+  /* Swiping down goes back a screen. It must not reload the page too. */
+  overscroll-behavior: none;
+}
+.page button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.page button[aria-disabled="true"] {
+  cursor: default;
+}
+.page :focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: 3px;
+}
+
+.stage {
+  display: grid;
+  min-height: max(100svh, 1080 * var(--u));
+  outline: none;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+.page .stage:focus-visible {
+  outline: none;
+}
+.stage:active {
+  cursor: grabbing;
+}
+
+.slide {
+  position: relative;
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow: clip;
+  background: var(--bg);
+  /* The old screen stays below until the new one covers it. */
+  visibility: hidden;
+  transition: visibility 0s var(--duration);
+  opacity: 0;
+}
+.page[data-motion] .slide {
+  transition:
+    visibility 0s var(--duration),
+    opacity 0s var(--duration);
+}
+.page .slide.shown {
+  z-index: 1;
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--duration) var(--easing);
+}
+.page[data-motion="move"] .slide.shown {
+  transition: none;
+  animation: move-in var(--duration) var(--easing);
+}
+@keyframes move-in {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+.srOnly {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip,
+.steps button {
+  padding: 12px 18px;
+  border-radius: 34px;
+  background: var(--lime);
+  color: var(--bg);
+  font-weight: 600;
+}
+.skip {
+  position: fixed;
+  z-index: 20;
+  top: 8px;
+  left: 8px;
+}
+.skip:not(:focus) {
+  clip-path: inset(50%);
+}
+.steps {
+  position: fixed;
+  z-index: 11;
+  bottom: 16px;
+  left: 50%;
+  display: flex;
+  gap: 8px;
+  transform: translateX(-50%);
+}
+.steps:not(:focus-within) {
+  clip-path: inset(50%);
+}
+
+@media (width < 1024px) {
+  .page {
+    --header: 104px;
+    word-break: keep-all;
+  }
+  .stage {
+    min-height: 100svh;
+  }
+  /* Only the current screen sets the height of the page. */
+  .slide:not(.shown) {
+    position: absolute;
+    inset: 0;
+  }
+  .stage {
+    position: relative;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .page *,
+  .page *::before,
+  .page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

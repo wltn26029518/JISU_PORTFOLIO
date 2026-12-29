@@ -1,0 +1,484 @@
+/*
+ * Story, Sound and Specs. Shares the header and popups with the first screen.
+ * --u is one Figma px, as in bt3800.module.css.
+ * --k is one Figma px of the slide pictures, which also fit the window height.
+ */
+
+.story.story {
+  --story-font: "Pretendard Variable", sans-serif;
+  --nav-font: var(--story-font);
+  background: #010101;
+  font-family: var(--story-font);
+}
+.story.story::before,
+.story.story::after {
+  display: none;
+}
+/* Swiping down on the first slides must not reload the page. */
+:global(html):has(.story) {
+  overscroll-behavior-y: none;
+}
+
+.srOnly {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.scale {
+  --u: 1px;
+  /* The prototype dissolves between screens in 0.6s. */
+  animation: enter 600ms ease-out;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+  }
+}
+.top {
+  position: relative;
+  z-index: 2;
+  background: #000201;
+}
+.main {
+  outline: none;
+}
+
+/* Slides */
+.hero {
+  --hero: max(360px, 100dvh - 108px);
+  --k: min(100cqw / 1040, var(--hero) / 1054);
+  --picture-top: calc((var(--hero) - 1054 * var(--k)) / 2 - 103 * var(--k));
+  position: relative;
+  height: var(--hero);
+  overflow: clip;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y pinch-zoom;
+}
+.hero:active {
+  cursor: grabbing;
+}
+.slide {
+  position: absolute;
+  inset: 0;
+  background: #000201;
+  opacity: 0;
+  transition: opacity var(--duration) var(--easing);
+}
+.slide.shown {
+  opacity: 1;
+}
+.slide:is([data-slide="2"], [data-slide="3"]) {
+  background: #000;
+}
+.slide[data-slide="4"] {
+  background: #010101;
+}
+.slide img {
+  position: absolute;
+  left: calc(50% + (var(--x) - 720) * var(--k));
+  top: calc(var(--picture-top) + var(--y) * var(--k));
+  width: calc(var(--w) * var(--k));
+  height: calc(var(--h) * var(--k));
+  max-width: none;
+  pointer-events: none;
+  /* The picture is wider than the frame; its ends fade out on wide windows. */
+  mask-image:
+    linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent),
+    linear-gradient(transparent, #000 3%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+
+.progress {
+  position: absolute;
+  right: 0;
+  top: 15%;
+  bottom: 15%;
+  display: flex;
+  flex-direction: column;
+  width: 44px;
+}
+.progress::before,
+.mark {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 5px;
+  margin-left: -2.5px;
+  border-radius: 10px;
+  background: #fff;
+  pointer-events: none;
+}
+.progress::before {
+  inset-block: 0;
+  opacity: 0.07;
+}
+.mark {
+  top: 0;
+  height: calc(100% * 80 / 826);
+  /* A percentage here counts in marks of 80px, not in the 826px bar. */
+  transform: translateY(calc(var(--mark) * 100% * 826 / 80));
+  transition: transform var(--duration) var(--easing);
+}
+/* Each area is centered around where its mark stops. */
+.progress button {
+  min-height: 44px;
+  flex: 13.4 0 0;
+}
+.progress button:nth-of-type(2) {
+  flex-grow: 18.6;
+}
+.progress button:nth-of-type(3) {
+  flex-grow: 25;
+}
+.progress button:nth-of-type(4) {
+  flex-grow: 43;
+}
+.progress button:focus-visible {
+  outline-offset: -2px;
+}
+
+/* Sound and Specs */
+.details {
+  background: #010101;
+  padding-bottom: 64px;
+}
+.flowing {
+  --loop: 960px;
+  overflow: clip;
+  padding-block: 40px;
+  background: #000;
+  font-size: 48px;
+}
+.flowingTrack {
+  display: flex;
+  width: max-content;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  animation: flow 8s linear infinite;
+}
+.flowingTrack span {
+  width: calc(var(--loop) / 3);
+}
+.flowingTrack strong,
+.digits,
+.unit em {
+  color: #d1ff00;
+}
+@keyframes flow {
+  to {
+    transform: translateX(calc(-1 * var(--loop)));
+  }
+}
+
+.stats {
+  display: grid;
+  gap: 32px;
+  padding: 32px 16px 48px;
+}
+.stats li {
+  display: grid;
+  grid-template-columns: 2.2em auto;
+  justify-content: center;
+  align-items: start;
+  font-size: 40px;
+  line-height: 1.2;
+}
+.digits,
+.unit {
+  font-weight: 700;
+}
+.digits {
+  height: 1.2em;
+  overflow: clip;
+  text-align: center;
+  letter-spacing: -0.04em;
+}
+.digits > span {
+  display: block;
+  transform: translateY(calc(var(--last) * -2.4em));
+}
+.digits > span > span {
+  display: block;
+  height: 2.4em;
+}
+.unit {
+  letter-spacing: -0.06em;
+  text-transform: uppercase;
+  white-space: pre;
+}
+.unit em {
+  font-style: normal;
+}
+.statLabel {
+  grid-column: 1 / -1;
+  text-align: center;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+/* 0.8s wait, 0.3s move, twice. */
+.counting .digits > span {
+  animation: count 2.2s linear;
+}
+@keyframes count {
+  0%,
+  36.36% {
+    transform: none;
+  }
+  50%,
+  86.36% {
+    transform: translateY(calc(var(--pause) * -2.4em));
+  }
+  100% {
+    transform: translateY(calc(var(--last) * -2.4em));
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 24px;
+  padding: 40px 16px;
+  background: #070204;
+}
+.list {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 44px;
+  letter-spacing: -0.04em;
+}
+.list a {
+  display: block;
+  padding-inline: 12px;
+  color: rgb(255 255 255 / 0.28);
+  transition: color 150ms ease-out;
+}
+.list a:focus-visible {
+  color: #fff;
+}
+@media (hover: hover) {
+  .list a:hover {
+    color: rgb(255 255 255 / 0.7);
+  }
+}
+.bar {
+  position: relative;
+  width: min(100%, 515px);
+  height: 4px;
+  border-radius: 30px;
+  background: rgb(255 255 255 / 0.28);
+}
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(var(--bar) * 100%);
+  border-radius: inherit;
+  background: #d1ff00;
+}
+.figure {
+  width: min(100%, 515px);
+  text-align: center;
+}
+.figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 515.227 / 537.566;
+}
+.figure figcaption {
+  margin-top: 16px;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  word-break: keep-all;
+}
+.figure strong {
+  font-weight: 600;
+}
+
+@media (width >= 1200px) {
+  .scale {
+    --u: calc(min(100cqw, 1440px) / 1440);
+    position: relative;
+  }
+  .top {
+    position: absolute;
+    left: calc(50% - 720 * var(--u));
+    top: 0;
+    width: calc(1440 * var(--u));
+    background: none;
+  }
+
+  /* The full 1024px frame, or as much of it as the window can show at once. */
+  .hero {
+    --hero: clamp(calc(620 * var(--u)), 100dvh, calc(1024 * var(--u)));
+    --k: calc((var(--hero) - 103 * var(--u)) / 921);
+    --picture-top: calc(103 * var(--u) - 103 * var(--k));
+  }
+  .slide:is([data-slide="2"], [data-slide="3"]) {
+    /* The gradient only shows behind the header, above the picture. */
+    background:
+      linear-gradient(#000, #000) 0 calc(103 * var(--u)) no-repeat,
+      linear-gradient(rgb(0 0 0 / 0.2), rgb(102 102 102 / 0.2)),
+      radial-gradient(50% 50%, #4a4a4a, #000);
+  }
+  .slide img {
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 11%,
+      #000 89%,
+      transparent
+    );
+  }
+  .slide[data-slide="1"]::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(116 * var(--u));
+    background: #000201;
+  }
+  .progress {
+    right: auto;
+    left: calc(50% + 720 * var(--u) - 44px);
+    top: calc(var(--hero) * 125 / 1024);
+    bottom: auto;
+    height: calc(var(--hero) * 826 / 1024);
+  }
+  .progress::before,
+  .mark {
+    left: auto;
+    right: calc(18 * var(--u));
+    width: calc(5 * var(--u));
+    margin: 0;
+  }
+
+  .details {
+    position: relative;
+    width: calc(1440 * var(--u));
+    /*
+     * The prototype leaves 2000px empty below the last section. Only as much is
+     * kept as the last section needs to scroll to the top of the window.
+     */
+    height: max(
+      calc((5854 - 1024 + 120) * var(--u)),
+      calc((5076 - 1024) * var(--u) + 100dvh)
+    );
+    margin-inline: auto;
+    padding: 0;
+  }
+  .flowing {
+    --loop: calc(1920 * var(--u));
+    position: absolute;
+    left: calc(50% - 50cqw);
+    top: 0;
+    width: 100cqw;
+    height: calc(212 * var(--u));
+    padding: calc(68 * var(--u)) 0 0 calc(9 * var(--u));
+    font-size: calc(96 * var(--u));
+  }
+  .stats {
+    display: block;
+    padding: 0;
+  }
+  .stats li {
+    display: block;
+    font-size: calc(50 * var(--u));
+  }
+  .stats :is(.digits, .unit, .statLabel) {
+    position: absolute;
+    top: calc((1383 - 1024) * var(--u));
+    white-space: pre;
+  }
+  .stats .digits {
+    width: calc(135 * var(--u));
+    height: calc(95 * var(--u));
+  }
+  .stats .statLabel {
+    top: calc((1454 - 1024) * var(--u));
+    font-size: calc(20 * var(--u));
+  }
+  .stats li:nth-child(1) {
+    --digits: 145.5;
+    --unit: 267;
+    --label: 195;
+  }
+  .stats li:nth-child(2) {
+    --digits: 530.5;
+    --unit: 645;
+    --label: 635;
+  }
+  .stats li:nth-child(3) {
+    --digits: 896.5;
+    --unit: 1011;
+    --label: 1009;
+  }
+  .digits {
+    left: calc(var(--digits) * var(--u));
+  }
+  .unit {
+    left: calc(var(--unit) * var(--u));
+  }
+  .statLabel {
+    left: calc(var(--label) * var(--u));
+  }
+
+  .section {
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc((var(--y) - 1024) * var(--u));
+    display: block;
+    width: calc(1383.547 * var(--u));
+    height: calc(778.245 * var(--u));
+    margin: 0;
+    padding: 0;
+  }
+  .list {
+    position: absolute;
+    left: calc(120 * var(--u));
+    top: calc(171.5 * var(--u));
+    width: calc(441 * var(--u));
+    font-size: calc(50.442 * var(--u));
+    line-height: calc(60 * var(--u));
+  }
+  .list li {
+    height: calc(93.68 * var(--u));
+  }
+  .list a {
+    padding: 0;
+  }
+  .bar {
+    position: absolute;
+    left: calc(629.08 * var(--u));
+    top: calc(76.38 * var(--u));
+    width: calc(4.324 * var(--u));
+    height: calc(600.978 * var(--u));
+  }
+  .bar::before {
+    inset: 0 0 auto;
+    width: auto;
+    height: calc(var(--bar) * 100%);
+  }
+  .figure {
+    position: absolute;
+    left: calc(765.27 * var(--u));
+    top: calc(77.1 * var(--u));
+    width: calc(515.227 * var(--u));
+  }
+  .figure figcaption {
+    margin: calc(14.4 * var(--u)) calc(-60 * var(--u)) 0 calc(-35 * var(--u));
+    font-size: calc(23.059 * var(--u));
+    line-height: calc(28 * var(--u));
+  }
+}

@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main, test, "site/**"]
+  pull_request:
+    branches: [main, test]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  flow:
+    name: Branch flow
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Check site/* -> test -> main
+        env:
+          BASE: ${{ github.base_ref }}
+          HEAD: ${{ github.head_ref }}
+          SAME_REPO: ${{ github.event.pull_request.head.repo.full_name == github.repository }}
+        run: |
+          # A fork can also have a branch called "test".
+          [[ $SAME_REPO == true ]] || HEAD="fork/$HEAD"
+          git -c core.quotepath=false diff --name-only "origin/$BASE...HEAD" > "$RUNNER_TEMP/files"
+          bash .github/scripts/check-flow.sh "$BASE" "$HEAD" < "$RUNNER_TEMP/files"
+
+  site:
+    name: ${{ matrix.site }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [britz, site-2, site-3]
+    defaults:
+      run:
+        working-directory: sites/${{ matrix.site }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: sites/${{ matrix.site }}/package-lock.json
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run test:run
+      - run: npm run build
+      # Uses the Google Chrome that the runner image already has.
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: test-results-${{ matrix.site }}
+          path: sites/${{ matrix.site }}/test-results
+          if-no-files-found: ignore
+
+  ci-ok:
+    # The one check that branch protection has to require.
+    name: CI OK
+    if: always()
+    needs: [flow, site]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          FLOW: ${{ needs.flow.result }}
+          SITE: ${{ needs.site.result }}
+        run: |
+          echo "flow=$FLOW site=$SITE"
+          [[ $SITE == success && ( $FLOW == success || $FLOW == skipped ) ]]

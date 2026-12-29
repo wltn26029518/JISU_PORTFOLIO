@@ -1,0 +1,12 @@
+{
+  "eslint.workingDirectories": [
+    "sites/britz",
+    "sites/site-2",
+    "sites/site-3"
+  ],
+  "typescript.tsdk": "sites/britz/node_modules/typescript/lib",
+  "[typescript][typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+    "editor.formatOnSave": true
+  }
+}

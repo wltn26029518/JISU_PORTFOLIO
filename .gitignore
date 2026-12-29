@@ -46,3 +46,18 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# JISU: sites/* have their own node_modules and build output
+node_modules/
+.next/
+test-results/
+playwright-report/
+
+# Local only. This repository is public.
+.component-contracts
+.env*
+.claude/settings.local.json
+/scripts/
+/archive/
+/media-test/
+/component-contracts-figma/

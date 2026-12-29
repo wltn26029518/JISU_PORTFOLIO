@@ -1,0 +1,750 @@
+/*
+ * Two layouts share the same markup.
+ * - Below 1200px everything stacks in one column.
+ * - From 1200px it is the 1440x1024 Figma frame. --u is one Figma px: it scales
+ *   the frame down to 1200px wide and stops growing at 1440px.
+ */
+
+.page {
+  --ink: #fff;
+  --accent: #d1ff00;
+  --wordmark: rgb(255 255 255 / 0.2);
+  --wordmark-opacity: 0.18;
+  --disc-black: #191919;
+  --disc-white: #191919;
+  --rule: #000;
+  --nav: #fff;
+  --ring-fill: rgb(25 25 25 / 0.2);
+  --ring-glow: 0 0 11px -2px #d1ff00;
+  --focus: #d1ff00;
+  --u: 1px;
+
+  position: relative;
+  isolation: isolate;
+  flex: 1;
+  container-type: inline-size;
+  min-height: 100dvh;
+  overflow-x: clip;
+  background: #000;
+  color: var(--ink);
+  font-family: var(--font-noto), var(--font-noto-kr), sans-serif;
+  transition: color var(--duration) var(--easing);
+}
+.page[data-color="black"] {
+  color-scheme: dark;
+}
+.page[data-color="black"][data-angle="1"] {
+  --wordmark-opacity: 0.13;
+  --disc-black: transparent;
+  --disc-white: #121212;
+}
+.page[data-color="white"] {
+  --ink: #1a1a1a;
+  --accent: rgb(155 161 166 / 0.75);
+  --wordmark: rgb(155 161 166 / 0.75);
+  --wordmark-opacity: 0.11;
+  --disc-black: transparent;
+  --disc-white: transparent;
+  --rule: #b1b1b1;
+  --nav: #000;
+  --ring-fill: #e4e4e4;
+  --ring-glow: 0 0 18.3px 6px rgb(191 191 191 / 0.4);
+  --focus: #1a1a1a;
+  color-scheme: light;
+}
+
+.page[data-color="white"][data-angle="2"] {
+  --ring-fill: rgb(255 255 255 / 0.1);
+}
+
+/* Both backgrounds are always there; the white one fades over the black one. */
+.page::before,
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.page::before {
+  background:
+    linear-gradient(rgb(0 0 0 / 0.2), rgb(102 102 102 / 0.2)),
+    radial-gradient(
+      50% 50%,
+      #4a4a4a,
+      #373737 25%,
+      #252525 50%,
+      #121212 75%,
+      #090909 87.5%,
+      #000
+    );
+}
+.page::after {
+  /* Figma's white to 40% gray gradient, flattened onto white. */
+  background: radial-gradient(
+    50% 50%,
+    #fff,
+    rgb(247.5 247.5 247.5) 12.5%,
+    rgb(241.4 241.4 241.4) 25%,
+    rgb(236.4 236.4 236.4) 37.5%,
+    rgb(232.6 232.6 232.6) 50%,
+    rgb(230 230 230) 62.5%,
+    rgb(228.6 228.6 228.6) 75%,
+    rgb(229.4 229.4 229.4)
+  );
+  opacity: 0;
+  transition: opacity var(--duration) var(--easing);
+}
+.page[data-color="white"]::after {
+  opacity: 1;
+}
+
+.page button {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.page :is(a, button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .page :is(.logo, .nav > *, .cart):hover,
+  .swatch:hover .thumb,
+  .dialog :is(.close, .continue):hover {
+    opacity: 0.75;
+  }
+}
+.page :is(.logo, .nav > *, .cart, .close, .continue):active {
+  opacity: 0.6;
+}
+.skip {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 11;
+  padding: 12px 16px;
+  background: #fff;
+  color: #0d0d0d;
+}
+.skip:focus {
+  top: 8px;
+}
+
+/* Shared: stacked images that cross-fade */
+.themed {
+  position: relative;
+  display: block;
+}
+.themed img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.fade {
+  opacity: 0;
+  transition: opacity var(--duration) var(--easing);
+}
+.shown {
+  opacity: 1;
+}
+
+/* Header */
+.header {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 12px;
+  padding: 8px 16px 0;
+}
+.header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 1px;
+  background: var(--rule);
+  transition: background-color var(--duration) var(--easing);
+}
+.logo {
+  display: grid;
+  align-items: center;
+  height: 44px;
+  padding-inline: 4px;
+}
+.logo > span {
+  width: 56px;
+  height: 25px;
+}
+.logo img {
+  object-fit: cover;
+}
+.nav {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: flex;
+  justify-content: space-between;
+  max-width: 420px;
+  width: 100%;
+  margin-inline: auto;
+  color: var(--nav);
+  font:
+    600 15px/1.219 var(--nav-font, var(--font-montserrat)),
+    sans-serif;
+}
+.nav > * {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 48px;
+  padding-inline: 4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.nav > :nth-child(odd) {
+  letter-spacing: 0.04em;
+}
+.headerBar {
+  position: relative;
+  justify-self: end;
+  width: 134px;
+  height: 23px;
+  border-radius: 29px;
+  background: #fff;
+}
+.cart {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+}
+.cartIcon {
+  --i: 1px;
+  position: relative;
+  width: calc(37 * var(--i));
+  height: calc(37 * var(--i));
+}
+.cartIcon > span {
+  position: absolute;
+}
+.cartIcon > .cartDisc {
+  inset: 0;
+}
+.cartIcon > .cartBasket {
+  left: calc(12 * var(--i));
+  top: calc(14 * var(--i));
+  width: calc(14 * var(--i));
+  height: calc(8 * var(--i));
+}
+.cartIcon > .cartOutline {
+  left: calc(9 * var(--i));
+  top: calc(11 * var(--i));
+  width: calc(18 * var(--i));
+  height: calc(12 * var(--i));
+}
+.cartIcon > :is(.cartWheelLeft, .cartWheelRight) {
+  left: calc(12 * var(--i));
+  top: calc(23 * var(--i));
+  width: calc(4 * var(--i));
+  height: calc(4 * var(--i));
+}
+.cartIcon > .cartWheelRight {
+  left: calc(22 * var(--i));
+}
+
+/* Product. --v is one Figma px inside this 642x643 box. */
+.main {
+  outline: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 16px 64px;
+}
+.visual {
+  --v: calc(min(100cqw - 32px, 520px) / 642);
+  position: relative;
+  width: calc(642 * var(--v));
+  height: calc(643 * var(--v));
+}
+.wordmark {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: calc(128 * var(--v));
+  font:
+    400 calc(346.143 * var(--v)) / 1.2 var(--font-bebas),
+    sans-serif;
+  color: var(--wordmark);
+  opacity: var(--wordmark-opacity);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  transition:
+    color var(--duration) var(--easing),
+    opacity var(--duration) var(--easing);
+}
+.shots {
+  position: absolute;
+  z-index: 2;
+  left: calc(13 * var(--v));
+  top: calc(31 * var(--v));
+  width: calc(612 * var(--v));
+  height: calc(612 * var(--v));
+  /* Its box reaches over the slider. */
+  pointer-events: none;
+  transform-origin: 0 0;
+  transform: translate(calc(var(--dx) * var(--v)), calc(var(--dy) * var(--v)))
+    scale(var(--scale));
+  transition: transform var(--duration) var(--easing);
+}
+.shots img {
+  object-fit: cover;
+}
+
+/* Colors. The wordmark sits over the rings in black, under them in white. */
+.swatches {
+  display: flex;
+  gap: 24px;
+  margin-top: 16px;
+}
+.swatch {
+  --d: 80px;
+  position: relative;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+}
+.swatch::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 50%;
+  background: var(--disc-black);
+  transition: background-color var(--duration) var(--easing);
+}
+.swatch:last-child::before {
+  background: var(--disc-white);
+}
+.swatch .ring {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 50%;
+  background: var(--ring-fill);
+  box-shadow: var(--ring-glow);
+}
+.page[data-color="white"] .swatch .ring {
+  z-index: 1;
+}
+.page[data-color="white"] .wordmark {
+  z-index: 0;
+}
+.thumb {
+  position: absolute;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.thumb img {
+  object-fit: cover;
+}
+.thumbBlack {
+  left: 7%;
+  top: 11%;
+  width: 78%;
+  height: 78%;
+}
+.thumbWhite {
+  left: -16%;
+  top: 12%;
+  width: 133%;
+  height: 77%;
+}
+.thumbWhite img {
+  transform: translate(-2.7%, -2.32%);
+}
+
+/* Angle slider: 525px track, handle centers at 63, 263 and 463. */
+.slider {
+  position: relative;
+  container-type: inline-size;
+  width: min(100%, 525px);
+  height: 64px;
+  margin-top: 8px;
+}
+.sliderInput {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.dragging .sliderInput {
+  cursor: grabbing;
+}
+/* 125/525 wide, so its centers line up with the handle positions. */
+.sliderInput::-webkit-slider-thumb {
+  appearance: none;
+  width: 23.81cqw;
+  height: 64px;
+}
+.sliderInput::-moz-range-thumb {
+  width: 23.81cqw;
+  height: 64px;
+  border: 0;
+}
+.track {
+  position: absolute;
+  inset: 31px 0 auto;
+  height: 3px;
+}
+.handle {
+  position: absolute;
+  left: -32px;
+  top: 0;
+  width: 64px;
+  height: 64px;
+  transform: translateX(calc(var(--at) * 100cqw));
+  transition: transform var(--duration) var(--easing);
+}
+.dragging .handle {
+  transition: none;
+}
+.handle::after {
+  content: "";
+  position: absolute;
+  inset: 28%;
+  border-radius: 50%;
+}
+.sliderInput:focus-visible ~ .handle::after {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Copy */
+.copy {
+  width: 100%;
+  max-width: 525px;
+  margin-top: 24px;
+}
+.title {
+  font:
+    400 clamp(64px, 20cqw, 100px) / 1.2 var(--font-bebas),
+    sans-serif;
+  letter-spacing: 0.02em;
+}
+.subtitle {
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+}
+.specs {
+  display: grid;
+  gap: 24px;
+  margin-top: 32px;
+}
+.specs strong {
+  display: block;
+  font:
+    400 60px/1.2 var(--font-bebas),
+    sans-serif;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  transition: color var(--duration) var(--easing);
+}
+.specs span {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.04em;
+}
+
+/* Popups: top right, sliding in from the right, no dimmed background. */
+.dialog {
+  position: fixed;
+  inset: 0 0 auto auto;
+  width: min(802px, 100vw);
+  max-width: none;
+  max-height: 100dvh;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #040404;
+  color: #fff;
+  font-family: var(--font-orbitron), var(--font-noto), sans-serif;
+  font-weight: 500;
+  color-scheme: dark;
+  transform: translateX(100%);
+  transition:
+    transform var(--dialog-duration) ease-out,
+    overlay var(--dialog-duration) allow-discrete,
+    display var(--dialog-duration) allow-discrete;
+}
+.dialog[open] {
+  transform: none;
+}
+@starting-style {
+  .dialog[open] {
+    transform: translateX(100%);
+  }
+}
+.dialog::backdrop {
+  background: transparent;
+}
+.dialog button:focus-visible {
+  outline-color: #d1ff00;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 578px;
+  padding: 43px 31px 37px 29px;
+}
+.panelTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+.panelTop h2 {
+  font-size: 23px;
+  line-height: 1.363;
+}
+.count {
+  font-family: var(--font-noto), sans-serif;
+}
+.close {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 31px;
+  height: 31px;
+  background: #fff;
+}
+.close::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+}
+.panelMessage {
+  margin-block: auto;
+  padding-block: 24px;
+  text-align: center;
+  font-size: 23px;
+  line-height: 1.363;
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 35px;
+  font-size: 20px;
+  line-height: 27px;
+  letter-spacing: 0.02em;
+}
+.totalPrice {
+  /* Orbitron has no won sign; Figma falls back to the Korean font. */
+  font-family: var(--font-orbitron), var(--font-noto-kr), sans-serif;
+  letter-spacing: 0.07em;
+}
+.continue {
+  height: 44px;
+  border-radius: 15px;
+  background: #fff;
+  color: #0d0d0d;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+@media (width < 1200px) {
+  :global(html):has(.dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@media (width < 802px) {
+  .panel {
+    min-height: min(578px, 100dvh);
+    padding: 24px 20px;
+  }
+  .panelTop h2,
+  .panelMessage {
+    font-size: 20px;
+  }
+}
+
+@media (width >= 802px) {
+  .panelMessage {
+    margin-top: 175px;
+    padding: 0;
+  }
+}
+
+@media (width >= 1200px) {
+  .stage {
+    --u: calc(min(100cqw, 1440px) / 1440);
+    position: relative;
+    width: calc(1440 * var(--u));
+    height: calc(1024 * var(--u));
+    margin-inline: auto;
+  }
+  .header,
+  .main {
+    display: block;
+    padding: 0;
+  }
+  .header,
+  .main {
+    position: static;
+  }
+  .header::after {
+    inset: calc(105 * var(--u)) 0 auto;
+    /* The frame is centered; the line runs across the whole window. */
+    left: calc(50% - 50cqw + 5px);
+    right: calc(50% - 50cqw);
+  }
+  .logo,
+  .nav,
+  .headerBar,
+  .cart,
+  .swatches,
+  .slider,
+  .copy,
+  .visual {
+    position: absolute;
+    margin: 0;
+  }
+  .logo {
+    left: calc(147 * var(--u));
+    top: calc(38 * var(--u));
+    width: calc(76 * var(--u));
+    height: calc(46 * var(--u));
+    padding: calc(11 * var(--u)) calc(10 * var(--u)) 0;
+    align-items: start;
+  }
+  .logo > span {
+    width: calc(56 * var(--u));
+    height: calc(25 * var(--u));
+  }
+  .nav {
+    left: calc(513 * var(--u));
+    top: calc(38 * var(--u));
+    width: auto;
+    max-width: none;
+    gap: calc(5 * var(--u));
+    font-size: calc(19 * var(--u));
+  }
+  .nav > * {
+    justify-items: start;
+    width: calc(88 * var(--u));
+    height: calc(46 * var(--u));
+    padding: 0 0 0 calc(10 * var(--u));
+  }
+  .nav > :nth-child(2) {
+    width: calc(94 * var(--u));
+  }
+  .nav > :nth-child(3) {
+    width: calc(92 * var(--u));
+  }
+  .nav > :nth-child(4) {
+    width: calc(110 * var(--u));
+    margin-left: calc(3 * var(--u));
+  }
+  .headerBar {
+    left: calc(1143 * var(--u));
+    top: calc(43 * var(--u));
+    width: calc(134 * var(--u));
+    height: calc(23 * var(--u));
+  }
+  .cart {
+    place-items: start;
+    padding: calc(6 * var(--u));
+    left: calc(1284 * var(--u));
+    top: calc(31 * var(--u));
+    width: calc(50 * var(--u));
+    height: calc(50 * var(--u));
+  }
+  .cartIcon {
+    --i: var(--u);
+  }
+  .visual {
+    --v: var(--u);
+    left: calc(138 * var(--u));
+    top: calc(159 * var(--u));
+  }
+  .swatches {
+    left: calc(77 * var(--u));
+    top: calc(331 * var(--u));
+    flex-direction: column;
+    gap: calc(15 * var(--u));
+  }
+  .swatch {
+    --d: calc(100 * var(--u));
+  }
+  .slider {
+    left: calc(218 * var(--u));
+    top: calc(747 * var(--u));
+    width: calc(525 * var(--u));
+  }
+  .copy {
+    left: calc(827 * var(--u));
+    top: calc(257 * var(--u));
+    width: auto;
+    max-width: none;
+    white-space: nowrap;
+  }
+  .title {
+    font-size: calc(100 * var(--u));
+  }
+  .subtitle {
+    position: absolute;
+    top: calc(112 * var(--u));
+    font-size: calc(20 * var(--u));
+    line-height: 1.362;
+  }
+  .specs {
+    position: absolute;
+    top: calc(204 * var(--u));
+    gap: 0;
+    margin: 0;
+  }
+  .specs li {
+    height: calc(137 * var(--u));
+  }
+  .specs span {
+    font-size: calc(18 * var(--u));
+    line-height: 1.362;
+  }
+  .specs li:last-child span {
+    margin-top: calc(-1 * var(--u));
+  }
+  .continue {
+    height: 40px;
+  }
+  .close {
+    margin-right: 16px;
+  }
+  .panelTop h2 {
+    margin-left: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page,
+  .page *,
+  .page *::before,
+  .page *::after,
+  .page::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
